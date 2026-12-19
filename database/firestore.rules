@@ -1,0 +1,81 @@
+rules_version = '2';
+
+// Remino AI - Firestore security rules.
+//
+// Design: the mobile app talks to the FastAPI backend for ALL writes. The backend
+// uses the Admin SDK (which bypasses these rules) and enforces ownership/sharing
+// itself. These rules are the second layer: they stop anyone from reading or writing
+// Firestore directly with a stolen or modified client.
+//
+//  - Clients may READ their own data, and shared data of families they belong to.
+//  - Clients may NOT write reminders/documents/etc. directly.
+//  - audit_logs are never readable or writable by clients.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return signedIn() && resource.data.owner == request.auth.uid;
+    }
+
+    function isMemberOf(familyId) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/family_circles/$(familyId)).data.member_uids;
+    }
+
+    // Profile: each user reads/writes only their own document.
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Family circles: members can read; changes go through the backend.
+    match /family_circles/{familyId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.member_uids;
+      allow write: if false;
+    }
+
+    // Reminders (also holds tasks, bills, food and warranty reminders).
+    // Private by default; readable by family members only when visibility == 'shared'.
+    match /reminders/{id} {
+      allow read: if isOwner() ||
+        (resource.data.visibility == 'shared' && isMemberOf(resource.data.family_id));
+      allow write: if false;
+    }
+
+    // Owner-only collections (read their own; writes via backend).
+    match /documents/{id}     { allow read: if isOwner(); allow write: if false; }
+    match /bills/{id}         { allow read: if isOwner(); allow write: if false; }
+    match /products/{id}      { allow read: if isOwner(); allow write: if false; }
+    match /warranties/{id}    { allow read: if isOwner(); allow write: if false; }
+    match /subscriptions/{id} { allow read: if isOwner(); allow write: if false; }
+    match /memory_items/{id}  { allow read: if isOwner(); allow write: if false; }
+    match /locations/{id}     { allow read: if isOwner(); allow write: if false; }
+    match /notifications/{id} { allow read: if isOwner(); allow write: if false; }
+    // Monthly budget (one per person, document id = uid) and spending (owner field).
+    match /budgets/{uid}      { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
+    match /expenses/{id}      { allow read: if isOwner(); allow write: if false; }
+    // Family chat and its photos/videos/voice notes: only the server reads and writes them
+    // (the app goes through the server, which checks circle membership).
+    match /families/{fid}/messages/{id} { allow read, write: if false; }
+    match /families/{fid}/meta/{doc} { allow read, write: if false; }   // chat read markers
+    match /dms/{key}/messages/{id} { allow read, write: if false; }    // private chats (server only)
+    match /dms/{key}/meta/{doc} { allow read, write: if false; }
+    match /reminders/{rid}/comments/{id} { allow read, write: if false; }   // item comments (server only)
+    match /media/{id} { allow read, write: if false; }
+    match /media/{id}/chunks/{n} { allow read, write: if false; }
+
+    // Internal only.
+    match /audit_logs/{id} {
+      allow read, write: if false;
+    }
+
+    // Anything not listed above is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

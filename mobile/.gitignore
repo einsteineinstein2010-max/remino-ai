@@ -1,0 +1,22 @@
+node_modules/
+.expo/
+android/
+ios/
+*.log
+package-lock.json
+
+# Secrets and per-machine settings: never commit these.
+.env
+.env.*
+src/config.js
+src/firebaseConfig.js
+google-services.json
+GoogleService-Info.plist
+serviceAccountKey*.json
+credentials.json
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.key

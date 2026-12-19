@@ -1,0 +1,23 @@
+# EAS Build uses this file instead of .gitignore when it uploads the project.
+# It matches .gitignore EXCEPT that src/config.js and src/firebaseConfig.js ARE
+# uploaded, because the app needs them to build. They are still kept off GitHub.
+node_modules/
+.expo/
+android/
+ios/
+*.log
+package-lock.json
+.git/
+
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+serviceAccountKey*.json
+credentials.json
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.key

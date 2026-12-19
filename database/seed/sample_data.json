@@ -1,0 +1,28 @@
+{
+  "_comment": "Sample demo data (fictional). Dates are around 16 Nov 2026. Import with the emulator or POST via /reminders.",
+  "users": [
+    { "uid": "einstein", "name": "Einstein", "locale": "en", "timezone": "Asia/Kolkata" },
+    { "uid": "amma", "name": "Amma", "locale": "ta", "timezone": "Asia/Kolkata" }
+  ],
+  "family_circles": [
+    { "id": "home", "name": "Home", "owner": "einstein",
+      "members": { "einstein": "owner", "amma": "member" } }
+  ],
+  "reminders": [
+    { "title": "Mathematics exam", "category": "exam", "due_at": "2026-11-25T10:00:00",
+      "owner": "einstein", "source": "scan", "confidence": 0.93, "confirmed": true, "visibility": "private" },
+    { "title": "Physics exam", "category": "exam", "due_at": "2026-11-27T10:00:00",
+      "owner": "einstein", "source": "scan", "confidence": 0.91, "confirmed": true, "visibility": "private" },
+    { "title": "Electricity bill", "category": "bill", "due_at": "2026-11-18T23:59:00",
+      "owner": "einstein", "source": "manual", "visibility": "shared", "family_id": "home",
+      "extra": { "amount": 850 } },
+    { "title": "Milk packet", "category": "food_expiry", "due_at": "2026-11-20T00:00:00",
+      "owner": "einstein", "source": "scan", "label_type": "use_by", "confidence": 0.9, "confirmed": true,
+      "visibility": "private" },
+    { "title": "Laptop warranty", "category": "warranty", "due_at": "2027-01-10T09:00:00",
+      "owner": "einstein", "source": "scan", "confidence": 0.85, "confirmed": true, "visibility": "private",
+      "extra": { "product": "Laptop", "purchase_date": "2026-01-10", "warranty_months": 12 } },
+    { "title": "Buy vegetables", "category": "task", "due_at": "2026-11-17T18:00:00",
+      "owner": "einstein", "assignee": "amma", "visibility": "shared", "family_id": "home" }
+  ]
+}

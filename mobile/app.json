@@ -1,0 +1,131 @@
+{
+  "expo": {
+    "name": "Remino AI",
+    "slug": "remino-ai",
+    "version": "0.25.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "ai.remino.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundImage": "./assets/adaptive-icon-bg.png",
+        "backgroundColor": "#4B3CC8"
+      },
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "PlusJakartaSans",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+                    "weight": 800
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#4B3CC8",
+          "sounds": [
+            "./assets/sounds/remino_chime.wav",
+            "./assets/sounds/remino_bell.wav",
+            "./assets/sounds/remino_dingdong.wav",
+            "./assets/sounds/remino_harp.wav",
+            "./assets/sounds/remino_twinkle.wav",
+            "./assets/sounds/remino_marimba.wav",
+            "./assets/sounds/remino_droplet.wav",
+            "./assets/sounds/remino_ping.wav",
+            "./assets/sounds/remino_pop.wav",
+            "./assets/sounds/remino_alarm_beep.wav",
+            "./assets/sounds/remino_alarm_digital.wav",
+            "./assets/sounds/remino_alarm_rise.wav",
+            "./assets/sounds/remino_alarm_morning.wav",
+            "./assets/sounds/remino_alarm_bells.wav",
+            "./assets/sounds/remino_alarm_siren.wav",
+            "./assets/sounds/remino_alarm_retro.wav",
+            "./assets/sounds/remino_alarm_pulse.wav"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Remino uses the camera to scan documents and bills, and to send photos and videos in the family chat.",
+          "photosPermission": "Remino opens your photos so you can upload a bill or send a photo to your family.",
+          "microphonePermission": "Remino uses the microphone when you record a video for the family chat."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Remino uses the microphone for spoken reminders and family voice notes."
+        }
+      ],
+      "expo-video",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-blank.png",
+          "imageWidth": 220,
+          "backgroundColor": "#4B3CC8",
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "enableMinifyInReleaseBuilds": false,
+            "enableShrinkResourcesInReleaseBuilds": false,
+            "extraProguardRules": "-keep class androidx.work.** { *; }\n-keep class androidx.room.** { *; }\n-keep class * extends androidx.room.RoomDatabase { *; }"
+          }
+        }
+      ],
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "0982434c-86c6-4abc-acd2-2f58f0698e64"
+      }
+    }
+  }
+}

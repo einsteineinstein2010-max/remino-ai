@@ -1,0 +1,5 @@
+# Optional: offline (no AI key) scanning. Also install the Tesseract program itself:
+# https://github.com/UB-Mannheim/tesseract/wiki  (Windows installer; tick "Tamil" under Additional language data)
+pytesseract>=0.3.10
+pillow>=10.0
+pypdf>=4.0

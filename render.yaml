@@ -1,0 +1,22 @@
+# Render Blueprint: New > Blueprint > pick this repository. Secrets are typed in on Render's site.
+services:
+  - type: web
+    name: remino-server
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: STORE
+        value: firestore
+      - key: DEV_AUTH
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FIREBASE_CREDENTIALS_JSON
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_ID
+        sync: false
